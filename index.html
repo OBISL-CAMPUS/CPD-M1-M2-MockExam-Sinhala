@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mock Exam 1 - Module 1 and 2</title>
+    <style>
+        /* Open eClass / Standard LMS Classic Theme */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .exam-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            border: 1px solid #dddddd;
+            background-color: #ffffff;
+        }
+
+        /* Header Area */
+        .header {
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #e3e3e3;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #222222;
+        }
+
+        .timer-badge {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: #eeeeee;
+            display: none;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #337ab7;
+            width: 0%;
+        }
+
+        .content-area {
+            padding: 20px;
+        }
+
+        /* View State Management */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Alerts & Notices */
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+        }
+
+        .alert-danger {
+            background-color: #f2dede;
+            color: #a94442;
+            border-color: #ebccd1;
+        }
+
+        .alert-info {
+            background-color: #d9edf7;
+            color: #31708f;
+            border-color: #bce8f1;
+        }
+
+        /* Question UI */
+        .question-header {
+            font-size: 0.9rem;
+            color: #777777;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333333;
+        }
+
+        /* Form Options */
+        .options-container {
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: block;
+            padding: 12px 15px;
+            border: 1px solid #dddddd;
+            margin-bottom: -1px;
+            cursor: pointer;
+            background-color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .option-label:first-child {
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+        .option-label:last-child {
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            margin-bottom: 0;
+        }
+
+        .option-label:hover {
+            background-color: #f9f9f9;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .option-label.selected {
+            background-color: #d9edf7;
+            border-color: #bce8f1;
+            color: #31708f;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Buttons */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        button:disabled {
+            background-color: #eeeeee;
+            color: #999999;
+            border-color: #dddddd;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { 
+            background-color: #337ab7; 
+            color: #ffffff; 
+            border-color: #2e6da4; 
+        }
+        
+        .btn-success { 
+            background-color: #5cb85c; 
+            color: #ffffff; 
+            border-color: #4cae4c; 
+        }
+        
+        .btn-secondary { 
+            background-color: #ffffff; 
+            color: #333333; 
+            border-color: #cccccc; 
+        }
+
+        /* Review / Results Section */
+        .score-box {
+            background-color: #dff0d8;
+            border: 1px solid #d6e9c6;
+            color: #3c763d;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .review-card {
+            border: 1px solid #dddddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+        }
+
+        .review-card.correct { border-left: 5px solid #5cb85c; }
+        .review-card.incorrect { border-left: 5px solid #d9534f; }
+
+        .logic-box {
+            background-color: #f9f9f9;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border: 1px solid #eeeeee;
+            color: #555555;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .badge.correct { background-color: #5cb85c; }
+        .badge.incorrect { background-color: #d9534f; }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .controls { flex-direction: column-reverse; gap: 10px; }
+            button { width: 100%; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-container">
+    <div class="header">
+        <h2>Mock Exam 1: Module 1 & 2</h2>
+        <div id="timer-display" class="timer-badge" style="display: none;">30:00</div>
+    </div>
+    
+    <!-- Top Progress Bar -->
+    <div id="progress-container" class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <div class="content-area">
+        
+        <!-- SCREEN 1: WELCOME SCREEN (Kept in English) -->
+        <div id="welcome-view" class="view-section active">
+            <div class="alert alert-danger">
+                <strong>System Notice:</strong> In the original examination, you are allowed <strong>only 1 attempt</strong>. Once submitted, your score locks permanently.
+            </div>
+            <div class="alert alert-info">
+                <strong>Mock Exam Policy:</strong> This is a sandbox environment. You can attempt this mock exam an unlimited number of times to master the curriculum and timing.
+            </div>
+            <div style="margin: 20px 0; padding: 15px; background-color: #f9f9f9; border: 1px solid #dddddd;">
+                <div style="margin-bottom: 5px;"><strong>Format:</strong> 10 Scenario & Theory Questions (Mock Exam 1)</div>
+                <div><strong>Time Limit:</strong> 30 Minutes</div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn-primary" style="width: 100%; max-width: 300px;" onclick="startExam()">Start Mock Examination</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: QUESTION UI -->
+        <div id="question-view" class="view-section">
+            <div class="question-header">
+                <span id="q-module">Module</span>
+                <span id="q-counter">1 / 10</span>
+            </div>
+            <div id="q-text" class="question-text">Loading question...</div>
+            
+            <div id="q-options" class="options-container">
+                <!-- Options injected dynamically via JavaScript -->
+            </div>
+
+            <div class="controls">
+                <button id="btn-prev" class="btn-secondary" onclick="prevQuestion()">Previous</button>
+                <button id="btn-next" class="btn-primary" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULTS SUMMARY (Kept in English) -->
+        <div id="result-view" class="view-section">
+            <h3 style="margin-top: 0; color: #3c763d; border-bottom: 1px solid #eeeeee; padding-bottom: 10px;">Exam Completed Successfully</h3>
+            <p style="color: #555555;">Your diagnostic metrics have been calculated and processed.</p>
+            
+            <div class="score-box">
+                <table style="width: 100%; max-width: 300px; margin: 0 auto; text-align: left;">
+                    <tr>
+                        <th style="padding: 5px 0;">Final Score:</th>
+                        <td id="final-score" style="font-weight: bold; font-size: 1.2rem;">0 / 10</td>
+                    </tr>
+                    <tr>
+                        <th style="padding: 5px 0;">Percentage:</th>
+                        <td id="final-percentage" style="font-weight: bold; font-size: 1.2rem;">0%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px; margin: 0 auto;">
+                <button class="btn-primary" onclick="showReview()">Review Answers & Logic</button>
+                <button class="btn-secondary" onclick="location.reload()">Take Exam Again</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: DETAILED REVIEW MATRIX (Kept in English) -->
+        <div id="review-view" class="view-section">
+            <h3 style="margin-top: 0; border-bottom: 1px solid #eeeeee; padding-bottom: 10px;">Diagnostic Review Matrix</h3>
+            <div id="review-container" style="margin-top: 20px;">
+                <!-- Review cards injected dynamically via JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" style="width: 100%; max-width: 300px;" onclick="location.reload()">Restart Mock Exam</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // --- QUESTION DATABASE (Sinhala Content / English Structure) ---
+    const quizData = [
+        {
+            module: "Module 1: Productivity & Professional Foundations",
+            question: "01. Scenario: ඉංජිනේරු ආයතනයක ව්‍යාපෘති අධ්‍යක්ෂවරයෙකු (Project Director) තීරණාත්මක කොන්ත්‍රාත්තු කාලසීමාවන් සහ ක්ෂණික උපක්‍රමශීලී අවධානයක් අවශ්‍ය වන හදිසි උපකරණ බිඳවැටීම් වලින් පීඩාවට පත්ව සිටී. අධ්‍යක්ෂවරයා තමන්ගේ සේවා සතියෙන් සියයට අනූවක්ම මෙම අධික ආතති සහගත පරිසරය තුළ ගත කරන අතර, සන්ධාන ගොඩනැගීම හෝ ක්‍රියාකාරී ආයතනික සිතියම්ගත කිරීම සඳහා ශුන්‍ය කාලයක් ඉතිරි කරයි. ඵලදායිතා රාමුවේ මූලික මාර්ගෝපදේශවලට අනුව, අධ්‍යක්ෂවරයා මෙම තීරණාත්මක අර්බුද කලාපය කළමනාකරණය කළ යුතු වුවද, මෙහි දිගුකාලීනව ජීවත් වීම දරුණු වෘත්තීය විඩාවට (Burnout) හේතු වේ. මෙම අධ්‍යක්ෂවරයා තමන්ගේ මුළු සේවා සතියම පාහේ ගත කරන්නේ Eisenhower Matrix හි කුමන චතුර්ථාංශය තුළද?",
+            options: [
+                "A) Quadrant One (පළමු චතුර්ථාංශය)",
+                "B) Quadrant Two (දෙවන චතුර්ථාංශය)",
+                "C) Quadrant Three (තුන්වන චතුර්ථාංශය)",
+                "D) Quadrant Four (හතරවන චතුර්ථාංශය)"
+            ],
+            answer: 0, // Index of A
+            logic: "ක්ෂණික ආයතනික අර්බුද, තීරණාත්මක කාලසීමාවන් සහ පද්ධති බිඳවැටීම් Eisenhower Matrix හි Quadrant One (පළමු චතුර්ථාංශයට) දැඩි ලෙස අයත් වේ. පාඨමාලා රාමුව උගන්වන්නේ වෘත්තිකයන් මෙම චතුර්ථාංශය කළමනාකරණය කළ යුතු වුවද, මෙහි දිගුකාලීනව ජීවත් වීම සෘජුවම ප්‍රජානන වෙහෙසට සහ වෘත්තීය විඩාවට (Burnout) තුඩු දෙන බවයි."
+        },
+        {
+            module: "Module 1: Productivity & Professional Foundations",
+            question: "02. Scenario: අධ්‍යාපන ආයතනයක අලුතින් බඳවාගත් අන්තර්ගත ලේඛකයෙකුට (Content Writer) ජංගම දුරකථන ශබ්ද (Pings) සහ අත්‍යවශ්‍ය නොවන දැනුම දීමනා මඟින් නිරන්තරයෙන් බාධා එල්ල වන බැවින් තමන්ගේ දෛනික ඵලදායිතාව අතිශයින් අඩු බව හැඟේ. ලේඛකයා ඩිජිටල් බාධාවන්ට ඔරොත්තු දීම සඳහා සහ ගැඹුරු වැඩ කාල පරාසයන් ආරක්ෂා කර ගැනීම සඳහා තමන්ගේ මොළය පුහුණු කරන ව්‍යුහාත්මක ආරක්ෂක යාන්ත්‍රණයක් ලෙස Pomodoro Cycle (පොමොදෝරෝ චක්‍රය) ක්‍රියාත්මක කිරීමට තීරණය කරයි. මෙම ක්‍රියාවලියේදී ප්‍රජානන ප්‍රකෘතිමත් වීම (Cognitive recovery) උපරිම කිරීමට milestones සහ ස්නායු තෙහෙට්ටුව වැළැක්වීම සඳහා, සම්මත චක්‍රයක උපක්‍රමශීලී ප්‍රකෘතිමත් වීමේ අවධිය (Tactical recovery phase) තුළ ලේඛකයා විසින් කළ යුතු ක්‍රියාව කුමක්ද?",
+            options: [
+                "A) නොකියවූ කාර්යාල විද්‍යුත් තැපෑල ඉක්මනින් සමාලෝචනය කිරීම",
+                "B) සම්පූර්ණ ප්‍රජානන වෙන්වීම / මනස නිදහස් කිරීම ප්‍රගුණ කිරීම (Full cognitive detachment)",
+                "C) සමාජ මාධ්‍ය දැනුම්දීම් පරීක්ෂා කිරීම",
+                "D) ඊළඟ පැය හතරේ කාර්යයන් සැලසුම් කිරීම"
+            ],
+            answer: 1, // Index of B
+            logic: "Pomodoro රාමුව යටතේ, මිනිත්තු 5 ක උපක්‍රමශීලී ප්‍රකෘතිමත් වීමේ අවධිය (Tactical recovery phase) මඟින් ඊළඟ ගැඹුරු වැඩ ස්ප්‍රින්ට් එක ආරම්භ කිරීමට පෙර ස්නායු තෙහෙට්ටුව ඵලදායී ලෙස වැළැක්වීම සඳහා සම්පූර්ණ ප්‍රජානන වෙන්වීමක් / මනස නිදහස් කිරීමක් (Full cognitive detachment) ඉල්ලා සිටියි."
+        },
+        {
+            module: "Module 1: Productivity & Professional Foundations",
+            question: "03. සම්බන්ධීකාරකවරයෙකු විකුණුම් වැඩි කිරීම සඳහා වන අපැහැදිලි ආයතනික උපදෙසක් පැහැදිලි කාලසීමාවක් සහිත පැහැදිලිව ව්‍යුහාත්මක ඉලක්කයක් බවට පරිවර්තනය කරයි. මෙම සම්බන්ධීකාරකවරයා යොදවන්නේ කුමන කළමනාකරණ රාමුවද?",
+            options: [
+                "A) S.M.A.R.T. Framework (ස්මාර්ට් රාමුව)",
+                "B) Attitude Onion Model (ආකල්ප ලූණු ගෙඩිය ආකෘතිය)",
+                "C) Growth Mindset Theory (වර්ධනාත්මක මානසිකත්ව සිද්ධාන්තය)",
+                "D) Neuroplasticity Mapping (ස්නායු ප්ලාස්ටික්තා සිතියම්කරණය)"
+            ],
+            answer: 0, // Index of A
+            logic: "පොදු උපදෙස් හෝ අපැහැදිලි ඉල්ලීම් පැහැදිලි ඉලක්ක බවට පරිවර්තනය කිරීම සඳහා S.M.A.R.T. රාමුවේ සීමාවන් (Specificity - නිශ්චිතභාවය, Measurability - මිනුම්ගත හැකි බව, Achievability - ළඟා කර ගත හැකි බව, Relevance - අදාලත්වය, සහ Time-binding - කාලානුරූපී බව) උපයෝගී කර ගනී."
+        },
+        {
+            module: "Module 1: Productivity & Professional Foundations",
+            question: "04. විගණකවරයෙකු (Auditor) කාර්යයක උපායමාර්ගික වටිනාකම එහි නිමවුම් ගුණාත්මකභාවයෙන් ගුණ කර කාලයෙන් බෙදීමෙන් වෘත්තීය නිමැවුම ගණනය කරයි. මෙම විගණකවරයා භාවිතා කරන්නේ කුමන නිශ්චිත සමීකරණයද?",
+            options: [
+                "A) Professional Impact Equation (වෘත්තීය බලපෑම් සමීකරණය)",
+                "B) Value in the AI Era Equation (AI යුගයේ වටිනාකම් සමීකරණය)",
+                "C) S.M.A.R.T. Constraint Equation (ස්මාර්ට් සීමා සමීකරණය)",
+                "D) Cognitive Economics Equation (ප්‍රජානන ආර්ථික විද්‍යා සමීකරණය)"
+            ],
+            answer: 0, // Index of A
+            logic: "Professional Impact Equation (වෘත්තීය බලපෑම් සමීකරණය) මඟින් කාර්ය සාධන නිමැවුම ගණිතමය වශයෙන් I = Σ(Vn × Cn) / T හරහා ඇගයීමට ලක් කරයි, එහිදී වෘත්තීය බලපෑම කාර්යයේ වටිනාකම (V), නිමවුම් ගුණාත්මකභාවය (C), සහ ආයෝජනය කළ කාලය (T) සමඟ සෘජුවම සම්බන්ධ වේ."
+        },
+        {
+            module: "Module 1: Productivity & Professional Foundations",
+            question: "05. කණ්ඩායම් නායකයෙකුට මෙහෙයුම් ප්‍රවේගයට (Operational velocity) ශුන්‍ය හෝ සෘණාත්මක බලපෑමක් ඇති කරන අනවශ්‍ය කාර්යාල බාධාවන් ඉවත් කිරීමට අවශ්‍ය වේ. මෙම ක්‍රියාකාරකම් Eisenhower Matrix හි කුමන චතුර්ථාංශයට අයත් වේද?",
+            options: [
+                "A) Quadrant One (පළමු චතුර්ථාංශය)",
+                "B) Quadrant Two (දෙවන චතුර්ථාංශය)",
+                "C) Quadrant Three (තුන්වන චතුර්ථාංශය)",
+                "D) Quadrant Four (හතරවන චතුර්ථාංශය)"
+            ],
+            answer: 3, // Index of D
+            logic: "පලායන හැසිරීම් (Escapist behaviors), පැහැදිලි බාධාවන් සහ කාලය නාස්ති කරන දේවල් Eisenhower Matrix හි Quadrant Four (හතරවන චතුර්ථාංශයට - Waste) පැහැදිලිවම පවරා ඇති අතර මෙහෙයුම් ප්‍රවේගය පවත්වා ගැනීම සඳහා ඒවා සම්පූර්ණයෙන්ම ඉවත් කළ යුතුය."
+        },
+        {
+            module: "Module 2: Mindset, Adaptability & Human Architecture",
+            question: "06. Scenario: ග්‍රැෆික් නිර්මාණකරුවෙකුට (Graphic Designer) තමන්ගේ නිර්මාණ අධ්‍යක්ෂවරයාගෙන් දැනුම් දෙනු ලබන්නේ තමන්ගේ නවතම සඟරා පිරිසැලසුම (Magazine layout) තුළ දෘශ්‍ය ධූරාවලියක් (Visual hierarchy) නොමැති බවත් එය ආයතනික ප්‍රකාශන ප්‍රමිතීන් සපුරාලීමට අපොහොසත් වී ඇති බවත්ය. ආත්මාරක්ෂක වීම හෝ මෙම විවේචනාත්මක සමාලෝචනය තමන්ගේ සහජ දක්ෂතාවයට එල්ල වූ ප්‍රහාරයක් ලෙස දැකීම වෙනුවට, නිර්මාණකරුවා විලාසිතාමය මනාපයන්ගෙන් ව්‍යුහාත්මක ව්‍යාපෘති අවශ්‍යතා වෙන් කිරීමට ප්‍රජානන ප්‍රතිනිර්මාණය (Cognitive Reframing) භාවිතා කරයි. ප්‍රගමනශීලී ආකල්ප පුහුණු සටහන්වලට අනුව, මෙම නිශ්චිත වර්ධනාත්මක මානසිකත්ව ප්‍රවේශය අනුගමනය කිරීමෙන් වෘත්තිකයාට මෙම සේවා ස්ථාන අභියෝගය තමන්ගේ කුමක් පුළුල් කිරීමට ලැබුණු අවස්ථාවක් ලෙස දැකීමට හැකි වේද?",
+            options: [
+                "A) තමන්ගේ ස්ථාවර බුද්ධි දර්ශකය (Intelligence quotient)",
+                "B) තමන්ගේ මෙහෙයුම් හැකියාවන් / Repertoire (Operational repertoire)",
+                "C) තමන්ගේ සමාජ අනුකූලතා පරාසය",
+                "D) තමන්ගේ පුද්ගලික ආයතනික ආත්ම අභිමානය (Ego)"
+            ],
+            answer: 1, // Index of B
+            logic: "Carol Dweck ගේ මානසිකත්ව විභේදනයට (Mindset Dichotomy) අනුව, Growth Mindset (වර්ධනාත්මක මානසිකත්වයක්) ඇති පුද්ගලයා සෘණාත්මක විවේචන සහ දුෂ්කර සේවා ස්ථාන ප්‍රතිපෝෂණ තමන්ගේ අනන්‍යතාවයට හෝ ආත්ම අභිමානයට (Ego) එල්ල වූ තර්ජනයක් ලෙස නොව, තමන්ගේ samastha මෙහෙයුම් හැකියාවන් / Repertoire (Operational repertoire) පුළුල් කිරීමට ලැබුණු කදිම මෙවලමක් ලෙස වටහා ගනී."
+        },
+        {
+            module: "Module 2: Mindset, Adaptability & Human Architecture",
+            question: "07. Scenario: Apex Global Systems හි ජ්‍යෙෂ්ඨ මානව සම්පත් සම්බන්ධීකාරකවරයෙකු නව ස්වයංක්‍රීය අයදුම්කරුවන් ලුහුබැඳීමේ පද්ධතියක් (Applicant tracking system) භාවිතා කිරීමට දැඩි ලෙස ප්‍රතිරෝධය දක්වයි, ඔවුන් විශ්වාස කරන්නේ තමන් ඩිජිටල් මෘදුකාංග ඉගෙන ගැනීමට නොහැකි තරම් වයස්ගත වී ඇති බවයි. සමාගම Micro-Upskilling badges (ක්ෂුද්‍ර නිපුනතා වර්ධන ලාංඡන) හඳුන්වා දෙන අතර මෙවලම පහසුවෙන් ප්‍රගුණ කළ වෙනත් දිගුකාලීන සේවකයින්ගේ සාර්ථක කථා බෙදා ගනී. සිද්ධි අධ්‍යයන විශ්ලේෂණයට අනුව, මෙම නිශ්චිත මනෝවිද්‍යාත්මක සංකල්පය උපයෝගී කර ගැනීම ප්‍රතිරෝධය අඩු කිරීමට උපකාරී වූ අතර ජ්‍යෙෂ්ඨ සේවකයින්ගේ ඉල්ලා අස්වීමේ අනුපාතය සියයට දොළහකින් අඩු කළේය. සංස්කෘතික සංක්‍රාන්තියට සහය වීම සඳහා ආයතනය උපයෝගී කර ගත්තේ කුමන නිශ්චිත උපායමාර්ගයද?",
+            options: [
+                "A) දැඩි මූල්‍ය දඩ මුදල්",
+                "B) Social proof (සමාජ සාධක / සාක්ෂි) සහ ප්‍රවීණ සේවකයින්ගේ කථා",
+                "C) ස්වයංක්‍රීය යතුරු පහර ලුහුබැඳීම",
+                "D) පුද්ගලික අනුකූලතා කොන්ත්‍රාත්තු"
+            ],
+            answer: 1, // Index of B
+            logic: "Apex Global Systems හි පරිවර්තන සිද්ධි අධ්‍යයනය පෙන්වා දෙන්නේ දිගුකාලීන ප්‍රවීණ සේවකයින්ගේ සාර්ථක කථා ඉස්මතු කිරීම මඟින් 'Social Proof' (සමාජ සාධක / සාක්ෂි) උපයෝගී කරගත් බවයි, එමඟින් ජ්‍යෙෂ්ඨ කාර්ය මණ්ඩලයේ පිරිවැටුම් අනුපාතය සියයට දොළහකින් අඩු වූ අතර තාක්ෂණික ප්‍රතිරෝධය සාර්ථකව සමනය විය."
+        },
+        {
+            module: "Module 2: Mindset, Adaptability & Human Architecture",
+            question: "08. A data scientist explains that repetitive learning physically changes the adult brain's hard-wiring by forming brand new neural pathways. What is the biological name for this capacity? (දත්ත විද්‍යාඥයෙකු පැහැදිලි කරන්නේ පුනරාවර්තන ඉගෙනීම මඟින් සම්පූර්ණයෙන්ම නව ස්නායු මාර්ග සාදමින් වැඩිහිටි මොළයේ ව්‍යුහය භෞතිකව වෙනස් කරන බවයි. මෙම ධාරිතාව සඳහා වන විද්‍යාත්මක නම කුමක්ද?)",
+            options: [
+                "A) Neuroplasticity (ස්නායු ප්ලාස්ටික්තාව)",
+                "B) Context switching (සන්දර්භය මාරු කිරීම)",
+                "C) Urgency bias (හදිසිභාවයේ පූර්ව නිගමනය)",
+                "D) Cognitive economics (ප්‍රජානන ආර්ථික විද්‍යාව)"
+            ],
+            answer: 0, // Index of A
+            logic: "Neuroplasticity (ස්නායු ප්ලාස්ටික්තාව) යනු අඛණ්ඩ ඉගෙනීමට සහ තාක්ෂණික ක්ෂුද්‍ර නිපුනතා වර්ධනයට ප්‍රතිචාර වශයෙන් Long-Term Potentiation (LTP) සහ Synaptic Pruning භාවිතයෙන් තමන්ගේ ව්‍යුහය ගතිකව ප්‍රතිසංවිධානය කිරීමට සහ නව ස්නායු සබැඳි ඇති කර ගැනීමට වැඩිහිටි මොළයට ඇති භෞතික හැකියාවයි."
+        },
+        {
+            module: "Module 2: Mindset, Adaptability & Human Architecture",
+            question: "09. විධායක නිලධාරියෙකු තාක්ෂණික බිඳවැටීමක් අතරතුර සේවකයෙකුගේ තාක්ෂණික කුසලතා සහ ඉගෙනීමේ අනුවර්තනය වීමේ දර්ශකය (Adaptability quotient) සැලකිල්ලට ගනිමින් ඔහුගේ සමස්ත වෘත්තීය වටිනාකම ගණනය කරයි. මෙය නිරූපණය කරන්නේ කුමන වටිනාකම් ආකෘතියද?",
+            options: [
+                "A) Value in the AI Era (AI යුගයේ වටිනාකම)",
+                "B) Professional Impact Equation (වෘත්තීය බලපෑම් සමීකරණය)",
+                "C) Eisenhower Matrix Framework (අයිසන්හවර් අනුකෘති රාමුව)",
+                "D) S.M.A.R.T. Alignment Logic (ස්මාර්ට් පෙළගැස්වීමේ තාර්කිකත්වය)"
+            ],
+            answer: 0, // Index of A
+            logic: "තාක්ෂණික කුසලතා ධාරිතාව සහ ඉගෙනීමේ අනුවර්තනය වීමේ දර්ශකය (AQ) ඒකාබද්ධ කිරීමෙන් සමස්ත වෘත්තීය වටිනාකම අර්ථ දැක්වීම 'Defining Value in the AI Era' (AI යුගයේ වටිනාකම නිර්වචනය කිරීම) සඳහා භාවිතා කරන නිශ්චිත ආකෘතිය නිරූපණය කරයි: V = Σ(Technical Skills × AQ)^Learning."
+        },
+        {
+            module: "Module 2: Mindset, Adaptability & Human Architecture",
+            question: "10. අධීක්ෂකවරයෙකු පුද්ගලයෙකුගේ යටි පෙළේ පවතින විශ්වාසයන් ඔවුන්ගේ දෘශ්‍යමාන වෘත්තීය හැසිරීම්වලට වඩා පහළින් ඇති නිරපේක්ෂ මූලික ස්ථරය නිරූපණය කරන බව පෙන්වීමට මනෝවිද්‍යාත්මක රාමුවක් භාවිතා කරයි. මෙම ආකෘතිය කුමක්ද?",
+            options: [
+                "A) The Attitude Onion (ආකල්ප ලූණු ගෙඩිය)",
+                "B) The Eisenhower Matrix (අයිසන්හවර් අනුකෘතිය)",
+                "C) The Pomodoro Protocol (පොමොදෝරෝ ප්‍රොටෝකෝලය)",
+                "D) The CUP Method (CUP ක්‍රමවේදය)"
+            ],
+            answer: 0, // Index of A
+            logic: "Attitude Onion (ආකල්ප ලූණු ගෙඩිය) ආකෘතිය මිනිස් මානසික ව්‍යුහය ඇතුළත සිට පිටතට සිතියම්ගත කරයි, එහිදී ගැඹුරින් මුල් බැසගත් 'Beliefs' (විශ්වාසයන්) නිරපේක්ෂ මධ්‍යම මූලික ස්ථරය (Core layer) ගන්නා අතර, එය පසුව පුද්ගලයෙකුගේ වටිනාකම් පද්ධතිය, දෘශ්‍යමාන ආකල්ප සහ අවසාන හැසිරීම් සඳහා සෘජුවම බලපානු ඇත."
+        }
+    ];
+
+    // --- APPLICATION STATE ---
+    let currentQuestionIndex = 0;
+    let userSelections = new Array(quizData.length).fill(null);
+    let timeRemaining = 30 * 60; // 30 minutes in seconds
+    let timerInterval = null;
+
+    // --- CORE LOGIC ---
+
+    function switchView(viewId) {
+        document.querySelectorAll('.view-section').forEach(el => {
+            el.classList.remove('active');
+        });
+        document.getElementById(viewId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function startExam() {
+        switchView('question-view');
+        
+        // Setup Header UI
+        document.getElementById('timer-display').style.display = 'block';
+        document.getElementById('progress-container').style.display = 'block';
+        
+        // Start Countdown
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+            
+            if(timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+        }, 1000);
+
+        renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+        let m = Math.floor(timeRemaining / 60);
+        let s = timeRemaining % 60;
+        document.getElementById('timer-display').textContent = 
+            (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        document.getElementById('q-counter').textContent = `${currentQuestionIndex + 1} / ${quizData.length}`;
+    }
+
+    function renderQuestion() {
+        const qData = quizData[currentQuestionIndex];
+        
+        document.getElementById('q-module').textContent = qData.module;
+        document.getElementById('q-text').textContent = qData.question;
+        updateProgress();
+
+        const optionsContainer = document.getElementById('q-options');
+        optionsContainer.innerHTML = ''; 
+
+        qData.options.forEach((optText, index) => {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            if (userSelections[currentQuestionIndex] === index) {
+                label.classList.add('selected');
+            }
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'exam-option';
+            input.value = index;
+            if (userSelections[currentQuestionIndex] === index) input.checked = true;
+            
+            // Click Handler
+            input.onchange = () => {
+                userSelections[currentQuestionIndex] = index;
+                renderQuestion(); 
+            };
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = optText;
+
+            label.appendChild(input);
+            label.appendChild(textSpan);
+            optionsContainer.appendChild(label);
+        });
+
+        // Toggle button states
+        document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+        
+        const nextBtn = document.getElementById('btn-next');
+        if (currentQuestionIndex === quizData.length - 1) {
+            nextBtn.textContent = 'Submit Exam';
+            nextBtn.className = 'btn-success';
+            nextBtn.onclick = submitExam;
+        } else {
+            nextBtn.textContent = 'Next Question';
+            nextBtn.className = 'btn-primary';
+            nextBtn.onclick = nextQuestion;
+        }
+    }
+
+    function nextQuestion() {
+        if (currentQuestionIndex < quizData.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function submitExam() {
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').style.display = 'none';
+        document.getElementById('progress-container').style.display = 'none';
+
+        // Tally Score
+        let score = 0;
+        userSelections.forEach((selection, index) => {
+            if (selection === quizData[index].answer) {
+                score++;
+            }
+        });
+
+        // Update Results UI
+        document.getElementById('final-score').textContent = `${score} / ${quizData.length}`;
+        document.getElementById('final-percentage').textContent = `${Math.round((score / quizData.length) * 100)}%`;
+        
+        switchView('result-view');
+    }
+
+    function showReview() {
+        const container = document.getElementById('review-container');
+        container.innerHTML = '';
+
+        quizData.forEach((qData, index) => {
+            const userAnsIdx = userSelections[index];
+            const isCorrect = userAnsIdx === qData.answer;
+            const isUnanswered = userAnsIdx === null;
+
+            const card = document.createElement('div');
+            card.className = `review-card ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            const badge = document.createElement('span');
+            badge.className = `badge ${isCorrect ? 'correct' : 'incorrect'}`;
+            badge.textContent = isCorrect ? '✓ Correct' : (isUnanswered ? '⚠ Unanswered' : '✗ Incorrect');
+
+            const qTitle = document.createElement('div');
+            qTitle.style.fontWeight = 'bold';
+            qTitle.style.marginBottom = '10px';
+            qTitle.textContent = qData.question;
+
+            const ansInfo = document.createElement('div');
+            ansInfo.style.fontSize = '0.95rem';
+            
+            const userSelectedText = isUnanswered ? 'None selected' : qData.options[userAnsIdx];
+            ansInfo.innerHTML = `
+                <div style="margin-bottom: 5px;"><strong>Your Answer:</strong> <span style="color: ${isCorrect ? '#3c763d' : '#a94442'};">${userSelectedText}</span></div>
+                ${!isCorrect ? `<div><strong>Target Answer:</strong> <span style="color: #3c763d;">${qData.options[qData.answer]}</span></div>` : ''}
+            `;
+
+            const logicBox = document.createElement('div');
+            logicBox.className = 'logic-box';
+            logicBox.innerHTML = `<strong>Strategic Corporate Logic:</strong><br>${qData.logic}`;
+
+            card.appendChild(badge);
+            card.appendChild(qTitle);
+            card.appendChild(ansInfo);
+            card.appendChild(logicBox);
+
+            container.appendChild(card);
+        });
+
+        switchView('review-view');
+    }
+</script>
+</body>
+</html>
